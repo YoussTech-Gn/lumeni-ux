@@ -1,17 +1,18 @@
 // Proves the probe does not submit forms or click destructive controls on a non-local host.
+import { load } from "./deps.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { probe } from "../dom_probe.mjs";
-import { UsageError } from "../lib/evidence.mjs";
+import { probe } from "../skills/lumeni/scripts/dom_probe.mjs";
+import { UsageError } from "../skills/lumeni/scripts/lib/evidence.mjs";
 
 // These tests drive a real browser. Skip (not fail) where Playwright or Chromium is missing, as in CI's browserless job.
 const BROWSER_GAP = await (async () => {
   try {
-    const { chromium } = await import("playwright");
+    const { chromium } = await load("playwright");
     return existsSync(chromium.executablePath()) ? false : "Chromium is not installed (npx playwright install chromium)";
   } catch { return "playwright is not installed (cd skills/lumeni/scripts && npm install)"; }
 })();

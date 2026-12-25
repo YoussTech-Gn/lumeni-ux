@@ -1,4 +1,4 @@
-// node --test "skills/lumeni/scripts/tests/*.test.mjs"
+// node --test "tests/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -9,11 +9,11 @@ import { fileURLToPath } from "node:url";
 import {
   RULES, lint, normalizeArabic, extractPlaceholders, frenchSpacingIssues, digitMix, latinPunctInArabic,
   findConcatenation, parseMessageFile, isErrorKey,
-} from "../copy_lint.mjs";
+} from "../skills/lumeni/scripts/copy_lint.mjs";
 
-const script = fileURLToPath(new URL("../copy_lint.mjs", import.meta.url));
-const repo = fileURLToPath(new URL("../../../../", import.meta.url));
-const patterns = JSON.parse(readFileSync(fileURLToPath(new URL("../copy_patterns.json", import.meta.url)), "utf8"));
+const script = fileURLToPath(new URL("../skills/lumeni/scripts/copy_lint.mjs", import.meta.url));
+const repo = fileURLToPath(new URL("../", import.meta.url));
+const patterns = JSON.parse(readFileSync(fileURLToPath(new URL("../skills/lumeni/scripts/copy_patterns.json", import.meta.url)), "utf8"));
 
 const EXPECTED_RULES = [
   ["copy:missing-key", "measured"],

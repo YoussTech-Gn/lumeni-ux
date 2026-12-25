@@ -1,7 +1,7 @@
-// Runs without a browser: node --test "skills/lumeni/scripts/tests/*.test.mjs"
+// Runs without a browser: node --test "tests/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, parseWait, normalizeUrl, sanitizeUrl, summarize, buildLimits, fingerprint, formatId, makeRunId, VIEWPORTS, CHECKS } from "../dom_probe.mjs";
+import { parseArgs, parseWait, normalizeUrl, sanitizeUrl, summarize, buildLimits, fingerprint, formatId, makeRunId, VIEWPORTS, CHECKS } from "../skills/lumeni/scripts/dom_probe.mjs";
 
 test("parseArgs reads url, out and --no-axe", () => {
   const a = parseArgs(["--url", "http://localhost:3000", "--out", "e.json", "--no-axe"]);

@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createEnvelope } from '../lib/evidence.mjs';
-import { toSarif } from '../to_sarif.mjs';
-import { diff } from '../lumeni_diff.mjs';
-import { mergeAxe } from '../merge_axe.mjs';
-import { isLocalUrl, statesEnabled, canSubmit, destructiveName } from '../dom_probe.mjs';
+import { createEnvelope } from '../skills/lumeni/scripts/lib/evidence.mjs';
+import { toSarif } from '../skills/lumeni/scripts/to_sarif.mjs';
+import { diff } from '../skills/lumeni/scripts/lumeni_diff.mjs';
+import { mergeAxe } from '../skills/lumeni/scripts/merge_axe.mjs';
+import { isLocalUrl, statesEnabled, canSubmit, destructiveName } from '../skills/lumeni/scripts/dom_probe.mjs';
 import { readFileSync } from 'node:fs';
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 

@@ -48,7 +48,7 @@ skills/lumeni/
 1. Add the ID to `docs/CONTRACTS.md` §5 (or a probe check to §6) with its status and guardrail.
 2. Implement it in the namespace module; export it in `RULES`.
 3. Add a bad fixture and a clean twin under `bench/fixtures/`, and an `expected` entry in `bench/answers/`.
-4. Run `node tools/check_repo.mjs` and `node --test "skills/lumeni/scripts/tests/*.test.mjs" "bench/*.test.mjs"`.
+4. Run `node tools/check_repo.mjs` and `node --test "tests/*.test.mjs" "bench/*.test.mjs"`.
 5. Add a CHANGELOG line. A new rule is a minor bump.
 
 ## Known limits

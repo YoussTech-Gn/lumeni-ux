@@ -1,12 +1,13 @@
+import { load } from "./deps.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import * as web from "../rules/web.mjs";
-import * as next from "../rules/nextjs.mjs";
-import * as rn from "../rules/rn.mjs";
-const parser = await import("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
+import * as web from "../skills/lumeni/scripts/rules/web.mjs";
+import * as next from "../skills/lumeni/scripts/rules/nextjs.mjs";
+import * as rn from "../skills/lumeni/scripts/rules/rn.mjs";
+const parser = await load("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
 const withParser = (name, fn) => test(name, { skip: parser ? false : "optional @babel/parser is not installed" }, fn);
 const parse = (...args) => parser.parse(...args);
 

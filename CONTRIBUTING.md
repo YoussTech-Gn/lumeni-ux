@@ -83,7 +83,7 @@ From the repository root, run:
 
 ```sh
 node tools/check_repo.mjs
-node --test "skills/lumeni/scripts/tests/*.test.mjs" "bench/*.test.mjs"
+node --test "tests/*.test.mjs" "bench/*.test.mjs"
 ```
 
 Keep the test globs quoted. Parser-dependent tests may skip when the optional Babel parser is absent; install dependencies before relying on a full test result.

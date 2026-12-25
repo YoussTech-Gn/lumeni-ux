@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalize } from '../lib/normalize.mjs';
-import { diff } from '../lumeni_diff.mjs';
-import { toSarif, fileUri } from '../to_sarif.mjs';
-import { VERSION, REPO_URL } from '../lib/evidence.mjs';
+import { normalize } from '../skills/lumeni/scripts/lib/normalize.mjs';
+import { diff } from '../skills/lumeni/scripts/lumeni_diff.mjs';
+import { toSarif, fileUri } from '../skills/lumeni/scripts/to_sarif.mjs';
+import { VERSION, REPO_URL } from '../skills/lumeni/scripts/lib/evidence.mjs';
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 
 const URL_ = 'http://localhost:3000/pay';
