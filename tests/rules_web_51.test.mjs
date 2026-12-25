@@ -1,12 +1,13 @@
+import { load } from "./deps.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { checkFile } from "../rules/web.mjs";
-import { audit } from "../static_audit.mjs";
+import { checkFile } from "../skills/lumeni/scripts/rules/web.mjs";
+import { audit } from "../skills/lumeni/scripts/static_audit.mjs";
 
-const parser = await import("@babel/parser").catch((error) => {
+const parser = await load("@babel/parser").catch((error) => {
   if (error.code === "ERR_MODULE_NOT_FOUND") return null;
   throw error;
 });

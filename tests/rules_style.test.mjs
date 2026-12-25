@@ -1,7 +1,8 @@
+import { load } from "./deps.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkFile, RULES } from "../rules/style.mjs";
-const parser = await import("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
+import { checkFile, RULES } from "../skills/lumeni/scripts/rules/style.mjs";
+const parser = await load("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
 const withParser = (name, fn) => test(name, { skip: parser ? false : "optional @babel/parser is not installed" }, fn);
 const parse = (...args) => parser.parse(...args);
 

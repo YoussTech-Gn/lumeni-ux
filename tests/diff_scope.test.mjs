@@ -1,10 +1,11 @@
+import { load } from "./deps.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diff } from '../lumeni_diff.mjs';
-import { lint } from '../copy_lint.mjs';
-import { audit } from '../static_audit.mjs';
+import { diff } from '../skills/lumeni/scripts/lumeni_diff.mjs';
+import { lint } from '../skills/lumeni/scripts/copy_lint.mjs';
+import { audit } from '../skills/lumeni/scripts/static_audit.mjs';
 
-const root = name => new URL(`../../../../bench/fixtures/${name}`, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const root = name => new URL(`../bench/fixtures/${name}`, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 
 test('copy_lint: a full rerun re-checks every file, so cleaned findings are fixed', () => {
   const before = lint({ root: root('copy/bad') });
@@ -19,7 +20,7 @@ test('copy_lint: a full rerun re-checks every file, so cleaned findings are fixe
 
 test('static_audit: --changed narrows the scope, other files stay not rechecked', async (t) => {
   let parser;
-  try { parser = await import('@babel/parser'); } catch { return t.skip('@babel/parser not installed'); }
+  try { parser = await load('@babel/parser'); } catch { return t.skip('@babel/parser not installed'); }
   const before = await audit({ root: root('expo') });
   const after = await audit({ root: root('expo'), changed: ['components/rn-physical-style.bad.jsx'] });
   assert.deepEqual(after.scope, ['components/rn-physical-style.bad.jsx']);

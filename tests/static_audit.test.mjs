@@ -1,11 +1,12 @@
+import { load } from "./deps.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { audit } from "../static_audit.mjs";
-const parser = await import("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
+import { audit } from "../skills/lumeni/scripts/static_audit.mjs";
+const parser = await load("@babel/parser").catch((e) => { if (e.code === "ERR_MODULE_NOT_FOUND") return null; throw e; });
 const withParser = (name, fn) => test(name, { skip: parser ? false : "optional @babel/parser is not installed" }, fn);
 
 function fixture(t) {

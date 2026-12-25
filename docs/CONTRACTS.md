@@ -23,7 +23,7 @@ Written by every script through [`lib/evidence.mjs`](../skills/lumeni/scripts/li
 | Kinetia `interrupt_probe` 1.0 report | `tool` starts with `kinetia` and `checks[]` | `FAIL` → `measured` finding `kinetia:<check id>` (`kind: "state-check"`, guardrail LUM-MOTION-01). `SKIPPED`, `NOT_APPLICABLE` and `NOT_TESTED` → a line in `limits`. `PASS` → nothing. Kinetia keeps its own schema; Lumeni adapts. |
 | Lumeni 1.0 handoff manifest | `findings[]` | passed through. |
 
-A new producer joins by adding a branch to `normalize`, a fixture in `scripts/tests/fixtures/` and a test, in one contract commit.
+A new producer joins by adding a branch to `normalize`, a fixture in `tests/fixtures/` and a test, in one contract commit.
 
 ## 2. Evidence entry
 

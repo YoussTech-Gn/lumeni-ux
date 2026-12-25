@@ -1,13 +1,13 @@
-// node --test "skills/lumeni/scripts/tests/*.test.mjs"
+// node --test "tests/*.test.mjs"
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createEnvelope, addEvidence, redactSnippet, findingsExit, EXIT, VERSION, SCHEMA_VERSION } from "../lib/evidence.mjs";
-import { fingerprint, normalizeLocation, formatId } from "../lib/fingerprint.mjs";
-import { parseFlags } from "../lib/args.mjs";
-import { detectStack, detectLocales, resolveRtlCapable, detectI18nLibrary } from "../lib/detect.mjs";
+import { createEnvelope, addEvidence, redactSnippet, findingsExit, EXIT, VERSION, SCHEMA_VERSION } from "../skills/lumeni/scripts/lib/evidence.mjs";
+import { fingerprint, normalizeLocation, formatId } from "../skills/lumeni/scripts/lib/fingerprint.mjs";
+import { parseFlags } from "../skills/lumeni/scripts/lib/args.mjs";
+import { detectStack, detectLocales, resolveRtlCapable, detectI18nLibrary } from "../skills/lumeni/scripts/lib/detect.mjs";
 
 test("envelope carries the shared keys and schema 2.0", () => {
   const e = createEnvelope({ tool: "lumeni static_audit", target: "app", limits: ["x"] });

@@ -9,8 +9,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toSarif } from "../to_sarif.mjs";
-import { diff } from "../lumeni_diff.mjs";
+import { toSarif } from "../skills/lumeni/scripts/to_sarif.mjs";
+import { diff } from "../skills/lumeni/scripts/lumeni_diff.mjs";
 
 const EXPECTED = {
   "mobile-wallet-rtl": {

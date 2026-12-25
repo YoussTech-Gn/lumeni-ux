@@ -1,16 +1,17 @@
 // primary-cta-count: explicit primary signals in the initial viewport, never colour alone.
+import { load } from "./deps.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { probe, NO_PRIMARY_SIGNAL } from "../dom_probe.mjs";
+import { probe, NO_PRIMARY_SIGNAL } from "../skills/lumeni/scripts/dom_probe.mjs";
 
 // These tests drive a real browser. Skip (not fail) where Playwright or Chromium is missing, as in CI's browserless job.
 const BROWSER_GAP = await (async () => {
   try {
-    const { chromium } = await import("playwright");
+    const { chromium } = await load("playwright");
     return existsSync(chromium.executablePath()) ? false : "Chromium is not installed (npx playwright install chromium)";
   } catch { return "playwright is not installed (cd skills/lumeni/scripts && npm install)"; }
 })();
